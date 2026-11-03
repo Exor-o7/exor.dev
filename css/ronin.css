@@ -128,8 +128,9 @@ body { background: var(--ronin-bg); font-size: 18px; }
 .split-home .profile-sidebar .current-focus { gap: 18px; }
 .split-home .profile-sidebar .profile-facts { margin-top: 20px; font-size: 14px; }
 .split-home .profile-sidebar .timeline-section { border: 0; margin: 0; padding: 0; }
-.split-home .timeline li { grid-template-columns: 48px minmax(0,1fr); gap: 13px; }
+.split-home .timeline li { grid-template-columns: clamp(84px, 38%, 168px) minmax(0,1fr); gap: 13px; }
 .split-home .timeline-year { font-size: 14px; }
+.split-home .timeline-year > span { white-space: nowrap; }
 .split-home .timeline h3 { font-size: 16px; }
 .split-home .profile-sidebar .timeline p { font-size: 14px; }
 /* Pair career history with the existing technology icons. */

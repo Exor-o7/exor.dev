@@ -13,10 +13,13 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.images, self.projects, self.headings, self.details = [], [], [], [], [], []
+        self.metadata = {}
         self.feed(source)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == 'meta' and ('name' in attrs or 'property' in attrs):
+            self.metadata[attrs.get('name') or attrs.get('property')] = attrs.get('content', '')
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag in ('a', 'link') and attrs.get('href'):
@@ -38,6 +41,17 @@ def main():
     errors = []
     for path, page in pages.items():
         name = str(path.relative_to(ROOT))
+        source = path.read_text(encoding='utf-8')
+        if 'conleydannels@gmail.com' in source or any(
+            link.startswith('mailto:') and link != 'mailto:conley@exor.dev' for link in page.links
+        ):
+            errors.append(f'{name}: outdated public email')
+        if re.search(r'\b\d{3}[) .-]+\d{3}[ .-]+\d{4}\b', source) or 'tel:' in source:
+            errors.append(f'{name}: phone privacy setting changed')
+        description = page.metadata.get('description')
+        for key in ('og:description', 'twitter:description'):
+            if key in page.metadata and page.metadata[key] != description:
+                errors.append(f'{name}: inconsistent {key}')
         duplicates = [key for key, count in Counter(page.ids).items() if count > 1]
         if duplicates:
             errors.append(f'{name}: duplicate IDs {duplicates}')
@@ -93,7 +107,8 @@ def main():
                 errors.append(f'{path.name}: missing CSS asset {url}')
     assert not errors, '\n'.join(errors)
     print(f'PASS: {len(pages)} pages; local links and anchors; assets; one h1 per page; '
-          f'{len(detail.projects)} projects; homepage structure; status order and controls.')
+          f'{len(detail.projects)} projects; homepage structure; status order and controls; '
+          'public email, phone privacy, and description metadata.')
 
 
 if __name__ == '__main__':

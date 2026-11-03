@@ -152,6 +152,13 @@
 .resume-page #skills { grid-column: 1; grid-row: 2; }
 .resume-page #experience { grid-column: 2; grid-row: 1 / span 5; }
 .resume-page .resume-detail { grid-column: 1; }
+.resume-page .resume-projects { grid-column: 1 / -1; }
+.architecture-scroll { max-width: 100%; overflow-x: auto; }
+.architecture-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.service-diagram { display: block; width: 100%; min-width: 560px; height: auto; }
+.workflow-figure > figcaption { margin: 16px 0 0; font-size: 14px; line-height: 1.8; }
+.case-facts h3 { margin: 0 0 10px; font-size: 20px; }
+.case-facts p { margin: 0 0 14px; }
 .resume-page .resume-contact p { font-size: 16px; overflow-wrap: anywhere; }
 .resume-page #skills p { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #234353; font-size: 16px; }
 .resume-page #skills p:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }

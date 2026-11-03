@@ -2,9 +2,9 @@
 
 ## Original terminal theme
 
-`original-terminal/` is a byte-for-byte snapshot of all 17 tracked files from commit `308b799de6c6bc9477e5182198887d68d8d4c942` (`Refresh homepage project showcase`), before the September 2026 redesign.
+`original-terminal/` retains the 17 tracked files from commit `308b799de6c6bc9477e5182198887d68d8d4c942` (`Refresh homepage project showcase`), before the September 2026 redesign. Its resume content and contact email have since been corrected to v3 so the browsable copy does not present outdated credentials. The original commit remains the exact historical snapshot.
 
-It preserves the original HTML pages, styles, scripts, favicon, and site configuration. The active design remains at the repository root. Changes to the active site do not change this snapshot.
+It preserves the original terminal styling, scripts, favicon, and site configuration. The active design remains at the repository root. Resume project links point to the current documentation at the repository root.
 
 ### Preview the original
 
